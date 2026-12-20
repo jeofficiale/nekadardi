@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ne Kadardı?</title>
+<meta name="claude:search" content="Ne Kadardı?, geçmiş yıllarda simit, ekmek, otobüs bileti, benzin, çay, Big Mac, iPhone, Netflix, altın, sigara, dolar ve asgari ücretin kaç TL olduğunu tahmin ettiğin 10 turluk bir oyun. Her gün herkes aynı soruları alır; serbest modda istediğin kadar oynanır. Sonunda Wordle gibi renkli karelerle paylaşılabilir bir skor çıkar. Altın sarısı, simit temalı bir fiyat tahmin oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2b23e,#1d120a);--ink:light-dark(#2b1709,#f6e7cf);--card:light-dark(#fffaf1,#2b1c11);--sub:light-dark(#6b4a2c,#c9ad8a);--brown:light-dark(#8a4614,#e3a24a);--red:light-dark(#c8232b,#ff5a5f);--line:light-dark(#ead9bf,#47321f);--ok:light-dark(#2f8a3e,#5fd170);--mid:light-dark(#d99a12,#f2c14e);--bad:light-dark(#c8232b,#ff6b6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 8px}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header svg{width:52px;height:52px;flex:none}
+header h1{font-size:clamp(34px,5vw,48px)}
+header p{margin:2px 0 0;color:var(--sub);font-size:16px;max-width:60ch}
+</style>
+<header>
+  <div class="wrap">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="33" fill="none" stroke="#8a4614" stroke-width="22"/><circle cx="50" cy="50" r="33" fill="none" stroke="#c46a22" stroke-width="14"/><g fill="#fbe7b8"><ellipse cx="30" cy="30" rx="2.2" ry="1.2"/><ellipse cx="68" cy="24" rx="2.2" ry="1.2" transform="rotate(30 68 24)"/><ellipse cx="78" cy="58" rx="2.2" ry="1.2"/><ellipse cx="55" cy="80" rx="2.2" ry="1.2" transform="rotate(-20 55 80)"/><ellipse cx="22" cy="62" rx="2.2" ry="1.2" transform="rotate(50 22 62)"/><ellipse cx="45" cy="18" rx="2.2" ry="1.2"/><ellipse cx="82" cy="40" rx="2.2" ry="1.2" transform="rotate(70 82 40)"/><ellipse cx="34" cy="78" rx="2.2" ry="1.2"/></g></svg>
+    <div>
+      <h1>Ne Kadardı?</h1>
+      <p>Simit, benzin, dolar, iPhone… Geçmişte hangisi kaç TL'ydi, hatırlıyor musun? Her gün herkese aynı 10 soru.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+main .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-top:14px;padding-bottom:28px}
+@media(min-width:960px){main .wrap{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,3.5vw,34px);box-shadow:0 10px 0 light-dark(#c98d22,#120a05)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:none;color:var(--ink);font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--sub);font-size:15px;flex-wrap:wrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:14px;height:14px;border-radius:4px;background:var(--line);display:block}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:center;margin:22px 0 18px}
+.q .ic{width:clamp(88px,17vw,140px);height:clamp(88px,17vw,140px)}
+.q .ic svg{width:100%;height:100%}
+.chip{display:inline-block;background:var(--red);color:#fff;font-weight:700;border-radius:999px;padding:4px 14px;font-size:15px}
+.q h2{font-size:clamp(26px,4.2vw,40px);margin-top:10px}
+.q .note{color:var(--sub);margin:8px 0 0;font-size:15px}
+.guess{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.field{flex:1 1 220px;display:flex;align-items:center;border:3px solid var(--ink);border-radius:16px;background:light-dark(#fff,#1d120a);padding:0 16px}
+.field input{flex:1;border:0;background:none;color:var(--ink);font:800 clamp(28px,5vw,40px) Rubik,sans-serif;padding:10px 0;width:100%;outline:none}
+.field span{font-weight:800;font-size:24px;color:var(--sub)}
+.btn{background:var(--ink);color:var(--card);border:0;border-radius:16px;padding:0 26px;min-height:56px;font-weight:700;font-size:18px}
+.btn.alt{background:var(--red);color:#fff}
+.btn.ghost{background:none;color:var(--ink);border:3px solid var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+input[type=range]{width:100%;margin:18px 0 2px;accent-color:var(--red);height:32px}
+.hint{display:flex;justify-content:space-between;color:var(--sub);font-size:13px}
+.err{color:var(--red);font-size:15px;min-height:22px;margin-top:6px}
+</style>
+<main>
+<div class="wrap">
+<section class="card" id="game" aria-live="polite">
+  <div class="tabs" role="group" aria-label="Oyun modu">
+    <button id="tD" aria-pressed="true">Günün soruları</button>
+    <button id="tF" aria-pressed="false">Serbest oyun</button>
+  </div>
+  <div class="top"><span id="round">Tur 1 / 10</span><div class="dots" id="dots"></div><span id="score">0 puan</span></div>
+  <div id="stage"></div>
+</section>
+
+<style>
+.side{display:grid;gap:20px}
+.side h3{font-size:22px;margin-bottom:4px}
+.side p{margin:0 0 14px;color:var(--sub);font-size:15px}
+.bar{display:grid;grid-template-columns:3.5em minmax(0,1fr) 4.4em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar b{display:block;height:22px;border-radius:6px;background:var(--brown)}
+.bar b.now{background:var(--red)}
+.bar span:last-child{text-align:end;font-weight:700}
+.side small{display:block;margin-top:10px;font-size:13px;color:var(--sub)}
+</style>
+<aside class="side">
+  <div class="card">
+    <h3>Asgari ücretle kaç simit?</h3>
+    <p>Simit, maaştan hızlı koşmuş.</p>
+    <div class="bar"><span>2019</span><b style="width:100%"></b><span>1.010</span></div>
+    <div class="bar"><span>2026</span><b class="now" style="width:92.6%"></b><span>935</span></div>
+    <small>Net asgari ücret ÷ simit. 2019: 2.020 ÷ 2 TL. 2026: 28.075,50 ÷ 30 TL.</small>
+  </div>
+  <div class="card">
+    <h3>Asgari ücretle kaç Big Mac?</h3>
+    <p>Hamburger cephesinde kayıp daha büyük.</p>
+    <div class="bar"><span>2019</span><b style="width:100%"></b><span>144</span></div>
+    <div class="bar"><span>2026</span><b class="now" style="width:59.7%"></b><span>86</span></div>
+    <small>2019: 2.020 ÷ 13,99 TL. 2026: 28.075,50 ÷ 325 TL.</small>
+  </div>
+  <div class="card">
+    <h3>Asgari ücretle kaç otobüs bileti?</h3>
+    <p>Burada tersi oldu: tam bilet, maaşa oranla bugün daha ucuz.</p>
+    <div class="bar"><span>2005</span><b style="width:52.4%"></b><span>318</span></div>
+    <div class="bar"><span>2026</span><b class="now" style="width:100%"></b><span>607</span></div>
+    <small>2005: 350,15 ÷ 1,10 TL. 2026: 28.075,50 ÷ 46,20 TL.</small>
+  </div>
+</aside>
+</div>
+</main>
+
+<style>
+.rev{margin-top:20px;border-top:2px dashed var(--line);padding-top:20px}
+.big{display:flex;gap:clamp(16px,4vw,40px);flex-wrap:wrap;align-items:end}
+.big div span{display:block;color:var(--sub);font-size:14px}
+.big div strong{font-size:clamp(30px,5vw,46px);font-weight:800;line-height:1.1}
+.pts{margin-left:auto;text-align:end}
+.pts strong{color:var(--red)}
+.say{font-size:19px;font-weight:500;margin:14px 0 6px}
+.then{margin:16px 0 4px}
+.src{font-size:13px;color:var(--sub);margin:10px 0 18px}
+.end h2{font-size:clamp(34px,6vw,52px);margin:18px 0 6px}
+.end .total{font-size:clamp(56px,11vw,96px);font-weight:800;color:var(--red);line-height:1}
+.end .next{color:var(--sub);margin:6px 0 0}
+.grid{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0}
+.grid i{width:30px;height:30px;border-radius:8px;display:block}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts a{text-decoration:none;display:inline-flex;align-items:center}
+.list{margin:22px 0 0;padding:0;list-style:none;font-size:15px}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.list li em{font-style:normal;color:var(--sub);display:block}
+</style>
+
+<style>
+footer{padding:6px 0 28px;font-size:13px;color:var(--sub)}
+footer summary{cursor:pointer;font-weight:700;color:var(--ink);min-height:44px;display:flex;align-items:center}
+footer ul{margin:4px 0 0;padding:0;list-style:none;columns:3 220px;column-gap:24px}
+footer li{margin:0 0 3px;break-inside:avoid}
+footer p{margin:10px 0 0}
+</style>
+<footer>
+  <div class="wrap">
+    <details><summary id="sc">Kaynaklar</summary>
+    <ul id="srcs"></ul>
+    <p>Simit, ekmek, bilet ve benzin fiyatları İstanbul içindir; simit ve ekmekte resmi tarife ile tezgâh fiyatı zaman zaman ayrışır. Dolar kurları yıllık ortalama ya da belirtilen tarihteki değerdir. Bugünkü değerler Aralık 2026 itibarıyladır.</p></details>
+  </div>
+</footer>
+
+<script>
+{
+const IC={
+simit:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="31" fill="none" stroke="#7a3c10" stroke-width="24"/><circle cx="50" cy="50" r="31" fill="none" stroke="#c46a22" stroke-width="15"/><g fill="#fbe7b8"><ellipse cx="30" cy="30" rx="2.4" ry="1.3"/><ellipse cx="68" cy="25" rx="2.4" ry="1.3" transform="rotate(30 68 25)"/><ellipse cx="78" cy="58" rx="2.4" ry="1.3"/><ellipse cx="55" cy="79" rx="2.4" ry="1.3" transform="rotate(-20 55 79)"/><ellipse cx="23" cy="62" rx="2.4" ry="1.3" transform="rotate(50 23 62)"/><ellipse cx="45" cy="19" rx="2.4" ry="1.3"/><ellipse cx="81" cy="40" rx="2.4" ry="1.3" transform="rotate(70 81 40)"/><ellipse cx="35" cy="77" rx="2.4" ry="1.3"/><ellipse cx="66" cy="72" rx="2.4" ry="1.3" transform="rotate(40 66 72)"/><ellipse cx="20" cy="44" rx="2.4" ry="1.3" transform="rotate(80 20 44)"/></g></svg>',
+ekmek:'<svg viewBox="0 0 100 100"><path d="M10 62c0-20 18-34 40-34s40 14 40 34c0 8-6 12-12 12H22c-6 0-12-4-12-12z" fill="#d98b2b" stroke="#7a3c10" stroke-width="4"/><path d="M34 38l-6 14M52 34l-4 16M70 38l-2 14" stroke="#7a3c10" stroke-width="4" stroke-linecap="round"/></svg>',
+bilet:'<svg viewBox="0 0 100 100"><rect x="12" y="24" width="76" height="52" rx="8" fill="#e23a3f" stroke="#2b1709" stroke-width="4"/><rect x="20" y="34" width="22" height="16" rx="3" fill="#f7d36a"/><path d="M20 62h44" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="72" cy="42" r="7" fill="none" stroke="#fff" stroke-width="4"/></svg>',
+benzin:'<svg viewBox="0 0 100 100"><rect x="18" y="16" width="44" height="70" rx="6" fill="#2f8a3e" stroke="#2b1709" stroke-width="4"/><rect x="26" y="26" width="28" height="18" rx="3" fill="#e8f5e4"/><path d="M62 34h10l8 10v28a6 6 0 0 1-12 0V56h-6" fill="none" stroke="#2b1709" stroke-width="4" stroke-linejoin="round"/><path d="M12 86h56" stroke="#2b1709" stroke-width="5" stroke-linecap="round"/></svg>',
+maas:'<svg viewBox="0 0 100 100"><rect x="10" y="28" width="80" height="48" rx="8" fill="#3f8f5a" stroke="#2b1709" stroke-width="4"/><circle cx="50" cy="52" r="12" fill="none" stroke="#e8f5e4" stroke-width="4"/><path d="M47 46v13M53 46v13M44 50h10" stroke="#e8f5e4" stroke-width="3"/><circle cx="22" cy="40" r="3" fill="#e8f5e4"/><circle cx="78" cy="64" r="3" fill="#e8f5e4"/></svg>',
+dolar:'<svg viewBox="0 0 100 100"><rect x="8" y="26" width="84" height="48" rx="6" fill="#7fb37a" stroke="#2b1709" stroke-width="4"/><circle cx="50" cy="50" r="15" fill="#e7f2df" stroke="#2b1709" stroke-width="3"/><path d="M55 43c-2-3-10-3-10 1s10 3 10 8-8 5-11 1M50 37v26" fill="none" stroke="#2b1709" stroke-width="3" stroke-linecap="round"/></svg>',
+bigmac:'<svg viewBox="0 0 100 100"><path d="M16 46c0-16 15-26 34-26s34 10 34 26z" fill="#e0a046" stroke="#2b1709" stroke-width="4"/><g fill="#fbe7b8"><ellipse cx="36" cy="32" rx="2.4" ry="1.3"/><ellipse cx="52" cy="27" rx="2.4" ry="1.3"/><ellipse cx="66" cy="34" rx="2.4" ry="1.3"/></g><path d="M14 52h72" stroke="#5aa83c" stroke-width="7" stroke-linecap="round"/><rect x="16" y="56" width="68" height="10" rx="5" fill="#6b3416"/><path d="M14 70h72" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/><path d="M16 74h68v4c0 6-6 8-12 8H28c-6 0-12-2-12-8z" fill="#e0a046" stroke="#2b1709" stroke-width="4"/></svg>',
+cay:'<svg viewBox="0 0 100 100"><path d="M34 18h32c0 12-8 16-8 30s10 18 10 30c0 4-4 6-18 6s-18-2-18-6c0-12 10-16 10-30s-8-18-8-30z" fill="#b8231e" stroke="#2b1709" stroke-width="4" stroke-linejoin="round"/><path d="M36 26h28" stroke="#f6e7cf" stroke-width="3" opacity=".7"/><ellipse cx="50" cy="90" rx="26" ry="5" fill="#e6c27a" stroke="#2b1709" stroke-width="3"/></svg>',
+altin:'<svg viewBox="0 0 100 100"><path d="M20 66l10-24h40l10 24z" fill="#f2c14e" stroke="#2b1709" stroke-width="4" stroke-linejoin="round"/><path d="M30 42l6-14h28l6 14" fill="#f7d97a" stroke="#2b1709" stroke-width="4" stroke-linejoin="round"/><path d="M38 54h24" stroke="#b7861b" stroke-width="4" stroke-linecap="round"/><path d="M14 76h72" stroke="#2b1709" stroke-width="5" stroke-linecap="round"/></svg>',
+iphone:'<svg viewBox="0 0 100 100"><rect x="30" y="10" width="40" height="80" rx="9" fill="#2b2b2e" stroke="#2b1709" stroke-width="4"/><rect x="35" y="17" width="30" height="62" rx="4" fill="#7cc4e8"/><rect x="44" y="20" width="12" height="4" rx="2" fill="#2b2b2e"/><circle cx="50" cy="84" r="2.5" fill="#888"/></svg>',
+netflix:'<svg viewBox="0 0 100 100"><rect x="10" y="20" width="80" height="52" rx="6" fill="#1d1d1f" stroke="#2b1709" stroke-width="4"/><path d="M44 34v24l20-12z" fill="#e23a3f"/><path d="M36 84h28M50 72v12" stroke="#2b1709" stroke-width="5" stroke-linecap="round"/></svg>',
+sigara:'<svg viewBox="0 0 100 100"><rect x="24" y="22" width="52" height="64" rx="5" fill="#f4efe6" stroke="#2b1709" stroke-width="4"/><path d="M24 44l26 10 26-10V22H24z" fill="#c8232b" stroke="#2b1709" stroke-width="4" stroke-linejoin="round"/><g fill="#e6c27a" stroke="#2b1709" stroke-width="2"><rect x="32" y="10" width="9" height="14"/><rect x="45" y="8" width="9" height="16"/><rect x="58" y="12" width="9" height="12"/></g></svg>'
+};
+const K={
+simit:{n:'simit',q:'Bir simit kaç TL’ydi?',loc:'İstanbul',now:30,nowD:'Bugün simit',min:.1,max:100},
+ekmek:{n:'ekmek',q:'Bir ekmek kaç TL’ydi?',loc:'İstanbul',now:17.5,nowD:'Bugün 200 gramlık ekmek',min:.1,max:100},
+bilet:{n:'otobüs bileti',q:'Tam bilet kaç TL’ydi?',loc:'İstanbul',now:46.2,nowD:'Bugün tam bilet',min:.1,max:150},
+benzin:{n:'benzin',q:'Bir litre benzin kaç TL’ydi?',loc:'İstanbul',now:74.9,nowD:'Bugün (11 Aralık 2026)',min:.5,max:200},
+maas:{n:'asgari ücret',q:'Net asgari ücret kaç TL’ydi?',loc:'Türkiye',now:28075.5,nowD:'Bugün net asgari ücret',min:50,max:60000},
+dolar:{n:'dolar',q:'1 dolar kaç TL’ydi?',loc:'Türkiye',now:51.2,nowD:'Bugün (Aralık 2026)',min:.5,max:100},
+bigmac:{n:'Big Mac',q:'Bir Big Mac kaç TL’ydi?',loc:'Türkiye',now:325,nowD:'Bugün (Temmuz 2026 verisi)',min:1,max:1000},
+cay:{n:'1 kg çay',q:'1 kilo kuru çay kaç TL’ydi?',loc:'Türkiye',now:400,nowD:'Bugün Çaykur Tiryaki 1 kg',min:1,max:1000},
+altin:{n:'gram altın',q:'1 gram altın kaç TL’ydi?',loc:'Türkiye',now:6164.6,nowD:'Bugün (Aralık 2026)',min:5,max:10000},
+iphone:{n:'iPhone',q:'Yeni iPhone kaç TL’den satışa çıktı?',loc:'Türkiye',now:99999,nowD:'Bugün iPhone 17',min:100,max:200000},
+netflix:{n:'Netflix',q:'Netflix Standart paket aylık kaç TL’ydi?',loc:'Türkiye',now:389.99,nowD:'Bugün (Ekim 2026’dan beri)',min:1,max:1000},
+sigara:{n:'Marlboro',q:'Bir paket Marlboro kaç TL’ydi?',loc:'Türkiye',now:130,nowD:'Bugün (Aralık 2026)',min:1,max:500}
+};
+const KR='https://www.karekod.org/blog/yillara-gore-cay-fiyatlari/',MB='https://www.karekod.org/blog/marlboro-fiyatlari-2025/',AR='https://www.arabam.com/blog/?p=174440',DL='https://onedio.com/haber/dolarda-tarihi-yukselis-iste-turkiye-de-yillara-gore-dolar-kuru-1019307',AU='https://www.habergazetesi.com.tr/samsunda-20-sene-once-asgari-ucret-ne-kadardi';
+const GL='https://www.simianx.ai/tr/stories/gold-price-by-year-in-your-currency-per-gram-1970-2026',GL2='https://www.simianx.ai/tr/stories/gold-price-by-year-every-year-1971-2026-table',IP='https://www.tamindir.com/blog/iphone-turkiye-fiyatlari_109336/',IP2='https://www.webtekno.com/iphone-fiyatlari-asgari-ucret-fark-h117089.html',NF='https://www.karekod.org/blog/?p=12815';
+const D=[
+{k:'simit',d:'2013',a:1,s:'Son Dakika',u:'https://www.sondakika.com/guncel/haber-simit-artik-1-lira-40-kurus-5349939/'},
+{k:'simit',d:'Kasım 2019',a:2,s:'CNN Türk',u:'https://cnnturk.com/turkiye/istanbulda-simit-fiyatlari-artti-1469819'},
+{k:'simit',d:'Şubat 2021',a:2.5,s:'Memurlar.net',u:'https://www.memurlar.net/haber/953630/istanbul-da-simide-zam-geldi.html'},
+{k:'simit',d:'Aralık 2021',a:3.5,s:'Timeturk',u:'https://www.timeturk.com/ekonomi/istanbul-da-simit-3-5-lira-oldu/haber-1712053'},
+{k:'simit',d:'Temmuz 2022',a:5,s:'Cumhuriyet',u:'https://www.cumhuriyet.com.tr/ekonomi/fiyat-artislari-nedeniyle-firincilarla-karsi-karsiya-gelen-simitciler-isyanda-1961576'},
+{k:'simit',d:'Ağustos 2023',a:10,s:'Medyascope',u:'https://medyascope.tv/2023/08/07/istanbulda-simit-10-tl-oldu-un-is-esnaf-sanatkarlar-odasi-baskani-vatandasimizi-dusunuyoruz-ama-biz-de-zor-durumdayiz/'},
+{k:'simit',d:'2024',a:12.5,s:'Diken',u:'https://www.diken.com.tr/istanbulda-simide-gayriresmi-zam/'},
+{k:'simit',d:'Ekim 2025',a:15,s:'Politikam',u:'https://www.politikam.com/4-buyuksehirde-beklenen-simit-zammi-ertelendi'},
+{k:'ekmek',d:'Şubat 2013',g:'250 gramlık',a:1,s:'Memurlar.net',u:'https://www.memurlar.net/haber/339492/istanbul-da-ekmege-zam.html'},
+{k:'ekmek',d:'Ocak 2016',g:'250 gramlık',a:1.25,s:'A Haber',u:'https://www.ahaber.com.tr/Ekonomi/2016/01/16/ekmege-25-kurus-zam'},
+{k:'ekmek',d:'Ekim 2019',g:'200 gramlık',a:1.25,s:'soL Haber',u:'https://haber.sol.org.tr/toplum/istanbulda-ekmek-fiyatlari-firindan-firina-degisiyor-271941'},
+{k:'ekmek',d:'Haziran 2022',a:5,s:'Türkiye Gazetesi',u:'https://www.turkiyegazetesi.com.tr/yasam/istanbulda-ekmege-buyuk-zam-875574'},
+{k:'ekmek',d:'Ağustos 2023',g:'200 gramlık',a:6.5,s:'CNN Türk',u:'https://www.cnnturk.com/ekonomi/istanbulda-ekmek-6-5-lira-oldu'},
+{k:'ekmek',d:'Kasım 2023',g:'200 gramlık',a:8,s:'Paratic',u:'https://paratic.com/istanbulda-ekmege-zam-iste-yeni-fiyat'},
+{k:'ekmek',d:'Temmuz 2025',g:'200 gramlık',a:15,s:'Halk TV',u:'https://halktv.com.tr/ekonomi/ekmege-zam-geldi-simsek-acikladi-954492h'},
+{k:'bilet',d:'2005',a:1.1,s:'Karar',u:'https://www.karar.com/ekonomi-haberleri/ulasimda-21-yillik-karne-asgari-ucretli-2005te-kac-bilet-aliyordu-2029487'},
+{k:'bilet',d:'2015',a:2.15,s:'Capital',u:'https://www.capital.com.tr/gundem/aktuel/istanbulda-toplu-ulasima-zam-geldi'},
+{k:'bilet',d:'Temmuz 2017',a:2.6,s:'Sözcü',u:'https://www.sozcu.com.tr/istanbulda-toplu-tasimaya-zam-wp1914707'},
+{k:'bilet',d:'Temmuz 2021',a:4.03,s:'Yeniçağ',u:'https://www.yenicaggazetesi.com/istanbulda-ulasima-5-yilda-buyuk-zam-tam-bilet-403-tlden-4620-tlye-cikti-1090757h.htm'},
+{k:'bilet',d:'Ocak 2023',a:9.9,s:'Medyascope',u:'https://medyascope.tv/2022/12/27/istanbulda-toplu-ulasima-zam/'},
+{k:'bilet',d:'Temmuz 2024',a:20,s:'Medyascope',u:'https://medyascope.tv/2024/07/25/istanbulda-toplu-ulasima-yuzde-13-zam/'},
+{k:'bilet',d:'Ocak 2025',a:27,s:'Milliyet',u:'https://www.milliyet.com.tr/galeri/istanbul-toplu-tasima-zammi-ne-zamandan-itibaren-gecerli-olacak-2025-iett-toplu-tasima-zammi-ne-zaman-basliyor-7283035/2'},
+{k:'bilet',d:'Şubat 2026',a:42,s:'BirGün',u:'https://www.birgun.net/haber/istanbul-toplu-tasima-ucretleri-2025-istanbul-otobus-metro-metrobus-marmaray-vapur-ne-kadar-kac-tl-547264'},
+{k:'benzin',d:'2010',a:3.9,s:'arabam.com',u:AR},
+{k:'benzin',d:'2013',a:4.93,s:'arabam.com',u:AR},
+{k:'benzin',d:'Ocak 2015',a:4.22,s:'Uzmanpara',u:'https://uzmanpara.milliyet.com.tr/haber-detay/gundem/benzinin-litresine-4-kurus-zam-geldi/10797/'},
+{k:'benzin',d:'Nisan 2015',a:4.72,s:'Posta',u:'https://www.posta.com.tr/ekonomi/on-bes-gunde-zam-yuzde-5i-buldu-279548'},
+{k:'benzin',d:'Mart 2021',a:7.23,s:'Cumhuriyet',u:'https://www.cumhuriyet.com.tr/ekonomi/akaryakit-son-bir-yilda-ne-kadar-zamlandi-1914021'},
+{k:'benzin',d:'Ocak 2022',a:12.31,s:'soL Haber',u:'https://haber.sol.org.tr/haber/benzin-zammi-yuzde-217-oldu-335570'},
+{k:'benzin',d:'Aralık 2022',a:19.46,s:'NTV',u:'https://www.ntv.com.tr/ntvpara/benzin-ve-motorin-2022-guncel-fiyatlari-31-aralik2022-akaryakit-fiyatlari,VXUHlO5fvUqITBp8y8I8xA'},
+{k:'benzin',d:'Temmuz 2026',a:65.67,s:'Mynet / EPDK',u:'https://finans.mynet.com/akaryakit-fiyatlari/'},
+{k:'maas',d:'2002',a:184,s:'Haber Gazetesi',u:AU},
+{k:'maas',d:'2005',a:350.15,s:'ÇSGB',u:'https://csgb.gov.tr/Media/t2qlvwrg/asgari-ücret-net-brüt-işverene-maliyet.pdf'},
+{k:'maas',d:'2008',a:481.55,s:'Haber Gazetesi',u:AU},
+{k:'maas',d:'2010',a:576.57,s:'Haber Gazetesi',u:AU},
+{k:'maas',d:'2017',a:1404.06,s:'Posta',u:'https://www.posta.com.tr/galeri/yillara-gore-asgari-ucrette-degisim-2290745'},
+{k:'maas',d:'2018',a:1603.12,s:'Kadim Hukuk',u:'https://kadimhukuk.com.tr/makale/asgari-ucret/'},
+{k:'maas',d:'2019',a:2020,s:'Posta',u:'https://www.posta.com.tr/galeri/yillara-gore-asgari-ucrette-degisim-2290745'},
+{k:'maas',d:'2025',a:22104.67,s:'Kadim Hukuk',u:'https://kadimhukuk.com.tr/?p=27597'},
+{k:'dolar',d:'2007',q:'2007’de 1 dolar ortalama kaç TL’ydi?',a:1.31,s:'İnternet Haber',u:'https://www.internethaber.com/dolar-kuru'},
+{k:'dolar',d:'2009',q:'2009’da 1 dolar ortalama kaç TL’ydi?',a:1.55,s:'İnternet Haber',u:'https://www.internethaber.com/dolar-kuru'},
+{k:'dolar',d:'2013',q:'2013’te 1 dolar ortalama kaç TL’ydi?',a:1.9,s:'Onedio',u:DL},
+{k:'dolar',d:'2015',q:'2015’te 1 dolar ortalama kaç TL’ydi?',a:2.72,s:'Onedio',u:DL},
+{k:'dolar',d:'2017',q:'2017’de 1 dolar ortalama kaç TL’ydi?',a:3.65,s:'Onedio',u:DL},
+{k:'dolar',d:'2018',q:'2018’de 1 dolar ortalama kaç TL’ydi?',a:4.81,s:'Onedio',u:DL},
+{k:'dolar',d:'2020',q:'2020’de 1 dolar ortalama kaç TL’ydi?',a:7.01,s:'Onedio',u:DL},
+{k:'dolar',d:'Aralık 2022',q:'2022’nin sonunda 1 dolar kaç TL’ydi?',a:18.7,s:'Sözcü',u:'https://www.sozcu.com.tr/tl-kaybedenler-kulubunde-3uncu-wp7556935'},
+{k:'dolar',d:'2025',q:'2025’te 1 dolar ortalama kaç TL’ydi?',a:39.45,s:'SimianX / TCMB',u:'https://www.simianx.ai/tr/stories/us-dollar-exchange-rate-by-year-every-year-1971-2026-table'},
+{k:'bigmac',d:'Temmuz 2019',a:13.99,s:'Webtekno / The Economist',u:'https://www.webtekno.com/big-mac-endeksi-temmuz-2020-h96827.html'},
+{k:'bigmac',d:'Temmuz 2020',a:13.99,s:'T24 / The Economist',u:'https://t24.com.tr/index.php/haber/turkiye-big-mac-endeksinde-sondan-ucuncu-oldu,891553'},
+{k:'bigmac',d:'2022',a:47,s:'İş Bankası',u:'https://www.isbank.com.tr/blog/big-mac-endeksi-nedir'},
+{k:'bigmac',d:'Temmuz 2023',a:95,s:'Webtekno / The Economist',u:'https://www.webtekno.com/big-mac-endeksi-nedir-h137505.html'},
+{k:'cay',d:'2010',a:11.93,s:'Karekod',u:KR},
+{k:'cay',d:'2015',a:17.45,s:'Karekod',u:KR},
+{k:'cay',d:'2020',a:29.45,s:'Karekod',u:KR},
+{k:'cay',d:'2022',a:69.75,s:'Karekod',u:KR},
+{k:'cay',d:'2023',a:132.5,s:'Karekod',u:KR},
+{k:'cay',d:'2024',a:195,s:'Karekod',u:KR},
+{k:'cay',d:'2025',a:249,s:'Karekod',u:KR},
+{k:'sigara',d:'2021',a:21,s:'Karekod',u:MB},
+{k:'sigara',d:'2022',a:33,s:'Karekod',u:MB},
+{k:'sigara',d:'2023',a:56,s:'Karekod',u:MB},
+{k:'sigara',d:'2024',a:77,s:'Karekod',u:MB},
+{k:'sigara',d:'2025',a:100,s:'Karekod',u:MB},
+{k:'altin',d:'2010',q:'2010’da 1 gram altın ortalama kaç TL’ydi?',a:59.27,s:'Karekod',u:'https://www.karekod.org/blog/yillara-gore-altin-fiyatlari/'},
+{k:'altin',d:'Aralık 2013',q:'2013’ün sonunda 1 gram altın kaç TL’ydi?',a:82.65,s:'SimianX',u:GL},
+{k:'altin',d:'Aralık 2015',q:'2015’in sonunda 1 gram altın kaç TL’ydi?',a:99.09,s:'SimianX',u:GL},
+{k:'altin',d:'2020',q:'2020’de 1 gram altın ortalama kaç TL’ydi?',a:400.58,s:'Karekod',u:'https://www.karekod.org/blog/yillara-gore-altin-fiyatlari/'},
+{k:'altin',d:'Aralık 2021',q:'2021’in sonunda 1 gram altın kaç TL’ydi?',a:753.47,s:'SimianX',u:GL2},
+{k:'altin',d:'Aralık 2022',q:'2022’nin sonunda 1 gram altın kaç TL’ydi?',a:1090,s:'SimianX',u:GL2},
+{k:'altin',d:'Aralık 2023',q:'2023’ün sonunda 1 gram altın kaç TL’ydi?',a:1964,s:'SimianX',u:GL2},
+{k:'altin',d:'Aralık 2024',q:'2024’ün sonunda 1 gram altın kaç TL’ydi?',a:2955,s:'SimianX',u:GL2},
+{k:'altin',d:'2025',q:'2025’te 1 gram altın ortalama kaç TL’ydi?',a:4411.64,s:'MeltValue',u:'https://meltvalue.com/tr/altin-fiyatlari-gecmisi'},
+{k:'iphone',d:'2008',q:'iPhone 3G Türkiye’de kaç TL’den satışa çıktı?',a:1165,s:'Tamindir',u:IP},
+{k:'iphone',d:'2014',q:'iPhone 6 Türkiye’de kaç TL’den satışa çıktı?',a:2349,s:'Webtekno',u:IP2},
+{k:'iphone',d:'2015',q:'iPhone 6s Türkiye’de kaç TL’den satışa çıktı?',a:3099,s:'Webtekno',u:IP2},
+{k:'iphone',d:'2016',q:'iPhone 7 Türkiye’de kaç TL’den satışa çıktı?',a:3250,s:'Webtekno',u:'https://www.webtekno.com/iphone-fiyatlarinin-artisi-h118091.html'},
+{k:'iphone',d:'Ekim 2017',q:'iPhone 8 Türkiye’de kaç TL’den satışa çıktı?',a:4199,s:'Habertürk',u:'https://www.haberturk.com/iphone-fiyatlari-ne-kadar-artti-2140636-ekonomi'},
+{k:'iphone',d:'2025',q:'iPhone 17 Türkiye’de kaç TL’den satışa çıktı?',a:77999,s:'Tamindir',u:IP},
+{k:'netflix',d:'2016',a:23.99,s:'Karekod',u:NF},
+{k:'netflix',d:'2017',a:27.99,s:'Karekod',u:NF},
+{k:'netflix',d:'2018',a:29.99,s:'Karekod',u:NF},
+{k:'netflix',d:'2019',a:40.99,s:'Karekod',u:NF},
+{k:'netflix',d:'2022',a:57.99,s:'Webtekno',u:'https://www.webtekno.com/netflix-abonelik-ucretleri-zam-2022-h122394.html'},
+{k:'netflix',d:'2024',a:229.99,s:'Karekod',u:NF},
+{k:'netflix',d:'Eylül 2026',a:289.99,s:'Donanımhaber',u:'https://www.donanimhaber.com/netflix-turkiye-fiyatlari-yuzde-30-dan-fazla-zamlandi--211203'},
+{k:'dolar',d:'2014',q:'2014’te 1 dolar ortalama kaç TL’ydi?',a:2.19,s:'Onedio',u:DL},
+{k:'dolar',d:'2016',q:'2016’da 1 dolar ortalama kaç TL’ydi?',a:3.02,s:'Onedio',u:DL},
+{k:'dolar',d:'2019',q:'2019’da 1 dolar ortalama kaç TL’ydi?',a:5.67,s:'Onedio',u:DL},
+{k:'benzin',d:'2016',a:5.19,s:'arabam.com',u:AR},
+{k:'benzin',d:'2018',a:5.83,s:'arabam.com',u:AR},
+{k:'benzin',d:'2020',a:7.18,s:'arabam.com',u:AR},
+{k:'bilet',d:'Eylül 2025',a:35,s:'NTV',u:'https://www.ntv.com.tr/ntvpara/galeri-istanbulda-ulasima-zam-taksimetre-ve-abonman-ucretleri-ne-kadar-oldu-1711665'}
+];
+const NOW=[
+['Bugün · simit','Evrensel','https://www.evrensel.net/haber/6002163/istanbul-da-simide-zam-30-liraya-cikti'],
+['Bugün · 200 gram ekmek','Medyascope','https://medyascope.tv/2026/04/01/ekmege-zam-geldi/'],
+['Bugün · otobüs bileti','Habertürk','https://www.haberturk.com/tam-ve-ogrenci-akbil-ne-kadar-oldu-aylik-abonman-ucreti-kac-tl-2026-istanbul-da-tam-ve-ogrenci-akbil-ne-kadar-oldu-3899253'],
+['Bugün · benzin','24 Saat','https://www.24saatgazetesi.com/akaryakita-zam-geldi-11-aralik-benzin-fiyatlari'],
+['Bugün · asgari ücret','ÇSGB','https://www.csgb.gov.tr/adsp/haberler/23122025/'],
+['Bugün · dolar','Bloomberg HT','https://www.bloomberght.com/dolar-ne-kadar-oldu-11-aralik-2026-dolar-kurunda-son-durum-ne-pkh2-3797400'],
+['Bugün · Big Mac','Borsa Gündem','https://www.borsagundem.com.tr/dolar-kuru-gercegi-ne-kadar-yansitiyor'],
+['Bugün · 1 kg çay','Karekod',KR.replace('yillara-gore-cay-fiyatlari/','cay-fiyatlari-2023-caykur-cay-fiyati/')],
+['Bugün · gram altın','MeltValue','https://meltvalue.com/tr/altin-fiyatlari-gecmisi'],
+['Bugün · iPhone 17','Chip','https://www.chip.com.tr/guncel/apple-iphone-fiyatlarina-zam-yapti-en-ucuz-model-artik-72999-tl_183624.html'],
+['Bugün · Netflix','Teknoblog','https://teknoblog.com/netflix-turkiye-fiyatlari-ekim-2026'],
+['Bugün · Marlboro','24 Saat','https://www.24saatgazetesi.com/sigaraya-zam-geldi-philip-morris-sigara-fiyatlari-degisti-marlboro-parliament-ve-muratti-ne-kadar-oldu']
+];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tl=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:2});
+const N=10,START='2026-12-18';
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date());
+const dayNo=d=>Math.round((Date.parse(d)-Date.parse(START))/864e5)+1;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let S;
+
+function rng(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pick(r){
+  return shuffle(Object.keys(K),r).slice(0,N).map(k=>{const ids=D.map((x,i)=>i).filter(i=>D[i].k===k);return ids[Math.floor(r()*ids.length)]});
+}
+function daily(){
+  const day=today(),sv=store.get('nk-'+day);
+  const o=pick(rng(+day.replace(/-/g,'')));
+  S={m:'d',day,o,g:sv?.g||[],p:sv?.p||[],i:sv?.p?.length||0,rev:false,v:''};
+}
+function free(){S={m:'f',o:pick(Math.random),g:[],p:[],i:0,rev:false,v:''}}
+
+function pts(g,a){const e=Math.abs(Math.log(g/a));return Math.round(1000*Math.max(0,1-e/Math.log(3)))}
+function col(p){return p>=800?'var(--ok)':p>=400?'var(--mid)':'var(--bad)'}
+function sq(p){return p>=800?'🟩':p>=400?'🟨':'🟥'}
+function parse(s){
+  s=String(s).trim().replace(/\s|TL/gi,'');
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  const n=parseFloat(s);return n>0?n:NaN;
+}
+function fromSlider(v,k){const c=K[k];let x=c.min*Math.pow(c.max/c.min,v/1000);return x<10?Math.round(x*20)/20:x<100?Math.round(x*2)/2:x<1000?Math.round(x):Math.round(x/10)*10}
+function toSlider(x,k){const c=K[k];return Math.max(0,Math.min(1000,1000*Math.log(x/c.min)/Math.log(c.max/c.min)))}
+function say(p,g,a){
+  const up=g>a;
+  if(p>=950)return 'Kuruşu kuruşuna! Ya esnafsın ya muhasebeci.';
+  if(p>=800)return 'Çok yakın. Hafızan enflasyona dayanıklı.';
+  if(p>=500)return up?'Biraz fazla dedin. O zamanlar daha ucuzdu, inan.':'Biraz az dedin. Zamlar sandığından erken başlamış.';
+  if(p>0)return up?'Bugünün fiyatlarıyla düşünmüşsün.':'O fiyat ancak nostaljide kaldı.';
+  return up?'O kadar da değildi! Enflasyonu geçmişe taşıdın.':'O fiyata o yıl bile bulamazdın.';
+}
+function title(t){return t>=8500?'Enflasyon Kahini':t>=6500?'Pazar Esnafı Kadar Bilgili':t>=4500?'Ortalama Vatandaş':t>=2500?'Zam Haberlerini Görmezden Gelen':'Hâlâ 2005’te Yaşıyor'}
+function qText(q){return q.q||(q.k==='ekmek'&&q.g?`${q.g} bir ekmek kaç TL’ydi?`:K[q.k].q)}
+function label(q){return q.k==='ekmek'&&q.g?q.g.replace('lık',' ')+'ekmek':K[q.k].n}
+function head(){
+  $('tD').setAttribute('aria-pressed',S.m==='d');$('tF').setAttribute('aria-pressed',S.m==='f');
+  $('tD').textContent='Günün soruları #'+dayNo(S.m==='d'?S.day:today());
+  $('dots').innerHTML=Array.from({length:N},(_,i)=>`<i style="${i<S.p.length?'background:'+col(S.p[i]):''}"></i>`).join('');
+  $('score').textContent=tl(S.p.reduce((a,b)=>a+b,0))+' puan';
+  $('round').textContent=S.i<N?`Tur ${S.i+1} / ${N}`:'Bitti';
+}
+function save(){if(S.m==='d')store.set('nk-'+S.day,{g:S.g,p:S.p});snap()}
+function snap(){window.claude?.hot?.snapshot?.(()=>S)}
+
+function render(){
+  head();
+  if(S.i>=N)return end();
+  const q=D[S.o[S.i]],c=K[q.k];
+  let h=`<div class="q"><div class="ic">${IC[q.k]}</div><div><span class="chip">${esc(q.d)} · ${c.loc}</span><h2>${esc(qText(q))}</h2><p class="note">Kuruşlu yazabilirsin, örneğin 2,5.</p></div></div>
+  <form id="f" class="guess" autocomplete="off"><label class="field"><input id="g" inputmode="decimal" placeholder="?" aria-label="Tahminin (TL)" value="${esc(S.v)}" ${S.rev?'disabled':''}><span>TL</span></label><button class="btn" ${S.rev?'disabled':''}>Tahmin et</button></form>
+  <input type="range" id="r" min="0" max="1000" value="${S.v&&parse(S.v)?toSlider(parse(S.v),q.k):500}" aria-label="Kaydırarak tahmin et" ${S.rev?'disabled':''}>
+  <div class="hint"><span>${tl(c.min)} TL</span><span>Kaydır ya da yaz</span><span>${tl(c.max)} TL</span></div>
+  <div class="err" id="e"></div>`;
+  if(S.rev){
+    const g=S.g[S.i],p=S.p[S.i],kat=c.now/q.a,yr=(q.d.match(/\d{4}/)||[''])[0];
+    const diff=kat>=2?tl(Math.round(kat*10)/10)+' katına çıkmış':kat>1?'%'+tl(Math.round((kat-1)*100))+' artmış':'neredeyse aynı';
+    h+=`<div class="rev"><div class="big"><div><span>Doğru cevap</span><strong>${tl(q.a)} TL</strong></div><div><span>Senin tahminin</span><strong>${tl(g)} TL</strong></div><div class="pts"><span>Puan</span><strong>+${p}</strong></div></div>
+    <p class="say">${say(p,g,q.a)}</p>
+    <div class="then"><div class="bar"><span>${yr}</span><b style="width:${Math.max(1.5,100/kat)}%"></b><span>${tl(q.a)}</span></div><div class="bar"><span>Bugün</span><b class="now" style="width:100%"></b><span>${tl(c.now)}</span></div></div>
+    <p class="src">${esc(c.nowD)}: ${tl(c.now)} TL. Yani fiyat ${diff}. Kaynak: <a href="${q.u}" target="_blank" rel="noopener">${esc(q.s)}</a></p>
+    <button class="btn alt" id="nx">${S.i===N-1?'Sonucu gör':'Sonraki soru'}</button></div>`;
+  }
+  $('stage').innerHTML=h;
+  const gi=$('g'),r=$('r');
+  if(!S.rev){
+    gi.focus({preventScroll:true});
+    gi.addEventListener('input',()=>{S.v=gi.value;const n=parse(gi.value);if(n)r.value=toSlider(n,q.k);$('e').textContent='';snap()});
+    r.addEventListener('input',()=>{S.v=tl(fromSlider(+r.value,q.k));gi.value=S.v;$('e').textContent='';snap()});
+    $('f').addEventListener('submit',e=>{e.preventDefault();const n=parse(gi.value);if(!n){$('e').textContent='Bir sayı yaz ya da kaydırıcıyı kullan.';return}S.g[S.i]=n;S.p[S.i]=pts(n,q.a);S.rev=true;save();render();$('nx').focus({preventScroll:true})});
+  }else $('nx').addEventListener('click',()=>{S.i++;S.rev=false;S.v='';snap();render();window.scrollTo({top:$('game').offsetTop-12,behavior:'smooth'})});
+}
+
+function left(){const n=new Date(),t=new Date(n.toLocaleString('en-US',{timeZone:'Europe/Istanbul'})),m=(24*60)-(t.getHours()*60+t.getMinutes());return `${Math.floor(m/60)} saat ${m%60} dakika`}
+function end(){
+  const t=S.p.reduce((a,b)=>a+b,0),ti=title(t),d=S.m==='d';
+  const txt=`Ne Kadardı? ${d?'#'+dayNo(S.day):'(serbest oyun)'}\n${tl(t)}/10.000 · ${ti}\n${S.p.map(sq).join('')}\nGeçmişteki fiyatları sen ne kadar hatırlıyorsun?`;
+  $('stage').innerHTML=`<div class="end"><h2>${esc(ti)}</h2><div class="total">${tl(t)}<span style="font-size:.35em;color:var(--sub)"> / 10.000</span></div>
+  ${d?`<p class="next">Yarının soruları ${left()} sonra geliyor.</p>`:''}
+  <div class="grid">${S.p.map(p=>`<i style="background:${col(p)}"></i>`).join('')}</div>
+  <div class="acts"><button class="btn" id="cp">Sonucu kopyala</button><a class="btn alt" href="https://x.com/intent/post?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">X’te paylaş</a><button class="btn ghost" id="ag">${d?'Serbest oyna':'Yeniden oyna'}</button></div>
+  <div class="err" id="e"></div>
+  <ul class="list">${S.o.map((x,i)=>{const q=D[x];return `<li><span>${esc(q.d)} · ${esc(label(q))}<em>Doğrusu ${tl(q.a)} TL, sen ${tl(S.g[i])} TL dedin</em></span><strong style="color:${col(S.p[i])}">+${S.p[i]}</strong></li>`}).join('')}</ul></div>`;
+  $('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt);$('e').style.color='var(--ok)';$('e').textContent='Kopyalandı.'}catch{$('e').style.color='';$('e').textContent='Kopyalanamadı. Metni elle seçebilirsin: '+txt}});
+  $('ag').addEventListener('click',()=>{free();snap();render()});
+}
+
+$('tD').addEventListener('click',()=>{if(S.m==='d'&&S.day===today())return;daily();snap();render()});
+$('tF').addEventListener('click',()=>{if(S.m==='f')return;free();snap();render()});
+$('sc').textContent=`Kaynaklar (${D.length+NOW.length})`;
+$('srcs').innerHTML=[...D.map(q=>[`${q.d} · ${label(q)}`,q.s,q.u]),...NOW].map(([t,s,u])=>`<li>${esc(t)}: <a href="${u}" target="_blank" rel="noopener">${esc(s)}</a></li>`).join('');
+function start(d){
+  if(d&&Array.isArray(d.o)&&d.o.length===N&&(d.m==='f'||d.day===today()))S=d;else daily();
+  snap();render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
