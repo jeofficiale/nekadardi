@@ -1,7 +1,5 @@
 import { ImageResponse } from '@vercel/og';
 
-export const config = { runtime: 'edge' };
-
 const FONT = 'https://cdn.jsdelivr.net/fontsource/fonts/rubik@latest/';
 let fontsP;
 function loadFonts() {
@@ -78,7 +76,7 @@ function introCard() {
   );
 }
 
-export default async function handler(req) {
+export async function GET(req) {
   const q = new URL(req.url).searchParams;
   const p = Number(q.get('p'));
   const n = Math.max(0, Math.min(99999, parseInt(q.get('n'), 10) || 0));
