@@ -10,7 +10,7 @@
 <meta property="og:title" content="Ne Kadardı?">
 <meta property="og:description" content="Simit, benzin, dolar, iPhone… Geçmişte kaç TL’ydi? Her gün 10 yeni soru.">
 <meta property="og:image" content="https://nekadardi.vercel.app/api/og">
-<meta property="og:url" content="https://nekadardi.vercel.app">
+<meta property="og:url" content="https://jeofficiale.github.io/nekadardi/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -385,7 +385,7 @@ function render(){
 function left(){const n=new Date(),t=new Date(n.toLocaleString('en-US',{timeZone:'Europe/Istanbul'})),m=(24*60)-(t.getHours()*60+t.getMinutes());return `${Math.floor(m/60)} saat ${m%60} dakika`}
 function end(){
   const t=S.p.reduce((a,b)=>a+b,0),ti=title(t),d=S.m==='d';
-  const link=`https://nekadardi.vercel.app/s?n=${d?dayNo(S.day):0}&p=${t}&g=${S.p.map(p=>p>=800?'y':p>=400?'s':'k').join('')}`;
+  const link='https://jeofficiale.github.io/nekadardi/';
   const txt=`Ne Kadardı? ${d?'#'+dayNo(S.day):'(serbest oyun)'}\n${tl(t)}/10.000 · ${ti}\n${S.p.map(sq).join('')}\nGeçmişteki fiyatları sen ne kadar hatırlıyorsun?\n${link}`;
   $('stage').innerHTML=`<div class="end"><h2>${esc(ti)}</h2><div class="total">${tl(t)}<span style="font-size:.35em;color:var(--sub)"> / 10.000</span></div>
   ${d?`<p class="next">Yarının soruları ${left()} sonra geliyor.</p>`:''}
